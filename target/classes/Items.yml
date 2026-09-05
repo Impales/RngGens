@@ -1,0 +1,5 @@
+# Rollable items for /roll.
+# "odds" is a 1-in-N chance, checked independently per item every roll.
+# Player luck (baseLuck * luckMulti) divides each item's effective odds,
+# making every item easier to hit as luck goes above 1.
+Items:

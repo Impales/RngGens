@@ -1,0 +1,36 @@
+name: RngGens
+version: '0'
+
+main: imp.rngGens.RngGens
+api-version: '1.21.11'
+load: POSTWORLD
+depend: [ImpLib]
+softdepend: [PlaceholderAPI]
+
+commands:
+  roll:
+
+  togglerollsounds:
+
+  setcutscenelimit:
+
+  talismans:
+
+  settalisman:
+    permission: imp.settalisman
+
+  addrollitem:
+    permission: imp.addrollitem
+  removerollitem:
+    permission: imp.removerollitem
+
+  rolldata:
+    permission: imp.rolldata
+
+  setgenitem:
+    permission: imp.setgenitem
+
+  autoroll:
+    permission: imp.autoroll
+
+

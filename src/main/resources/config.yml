@@ -1,0 +1,8 @@
+FireworksTier: Legendary
+DefaultGenLimit: 1
+
+AutoRollInactivityTimeoutSeconds: 300
+
+
+roll:
+  default-cooldown: 4
