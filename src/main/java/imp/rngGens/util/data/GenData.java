@@ -1,6 +1,9 @@
 package imp.rngGens.util.data;
 
 
+
+
+
 import de.tr7zw.changeme.nbtapi.NBT;
 import imp.rngGens.RngGens;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -22,7 +25,7 @@ public class GenData {
 
     private static final NamespacedKey GEN_ITEM_KEY = new NamespacedKey(RngGens.INSTANCE, "gen_item");
 
-    /** Tags a specific block item (in place) with the exact item it should generate once placed. */
+
     public static void tagDropItem(ItemStack blockItem, ItemStack dropItem) {
         ItemMeta meta = blockItem.getItemMeta();
         if (meta == null) return;
@@ -35,7 +38,7 @@ public class GenData {
         }
     }
 
-    /** Reads the tagged drop item off a held/placed block item, or null if it isn't a configured generator. */
+
     public static ItemStack getTaggedDropItem(ItemStack blockItem) {
         if (!blockItem.hasItemMeta()) return null;
 
@@ -51,14 +54,14 @@ public class GenData {
         }
     }
 
-    /** Marks an item (in place) as having come from a generator, as a real top-level NBT tag. */
+
     public static void markAsGenDrop(ItemStack item) {
         NBT.modify(item, nbt -> {
             nbt.setBoolean("GenItem", true);
         });
     }
 
-    /** Returns true if this item carries the GenItem NBT tag. */
+
     public static boolean isGenDrop(ItemStack item) {
         if (item == null) return false;
         return NBT.get(item, nbt -> nbt.hasTag("GenItem") && nbt.getBoolean("GenItem"));
@@ -66,7 +69,7 @@ public class GenData {
 
 
 
-    /** Sets a "Drops: <name>" lore line on a block item, in place. */
+
     public static void applyDropLore(ItemStack blockItem, ItemStack dropItem) {
         ItemMeta meta = blockItem.getItemMeta();
         if (meta == null) return;
@@ -120,7 +123,7 @@ public class GenData {
                 int value = Integer.parseInt(perm.substring(prefix.length()));
                 limit = Math.max(limit, value);
             } catch (NumberFormatException ignored) {
-                // not a number after the prefix — skip it
+
             }
         }
 

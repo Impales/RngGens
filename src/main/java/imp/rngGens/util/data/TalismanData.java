@@ -16,7 +16,7 @@ public class TalismanData {
     private static final NamespacedKey LUCK_BONUS_KEY = new NamespacedKey(RngGens.INSTANCE, "talisman_luck_bonus");
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    /** Tags a specific item (in place) as a talisman granting the given luck-multi bonus. */
+
     public static void tagTalisman(ItemStack item, double luckBonus) {
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return;
@@ -27,7 +27,7 @@ public class TalismanData {
         applyTalismanLore(item, luckBonus);
     }
 
-    /** Returns the luck-multi bonus this item grants, or null if it isn't a tagged talisman. */
+
     public static Double getTalismanBonus(ItemStack item) {
         if (item == null || !item.hasItemMeta()) return null;
 

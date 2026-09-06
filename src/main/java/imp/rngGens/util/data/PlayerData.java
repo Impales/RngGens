@@ -115,7 +115,7 @@ public class PlayerData {
         return cutsceneOddsThreshold;
     }
 
-    /** Returns a clone of what's in the given talisman slot, or null if empty. */
+
     public ItemStack getTalismanSlot(int index) {
         ItemStack item = talismanSlots[index];
         return item == null ? null : item.clone();
@@ -127,7 +127,7 @@ public class PlayerData {
         yml.saveAsync(file);
     }
 
-    /** Sum of every equipped talisman's luck-multi bonus. */
+
     public double getTalismanLuckBonus() {
         double total = 0;
         for (ItemStack item : talismanSlots) {
@@ -138,11 +138,11 @@ public class PlayerData {
         return total;
     }
 
-    /** The luck multi actually used for rolling — base multi plus every equipped talisman's bonus. */
+
     public double getEffectiveLuckMulti() {
         return luckMulti + getTalismanLuckBonus();
     }
-    /** Called once per successful roll, from RollHandler — covers both /roll and AutoRoll. */
+
     public void recordRoll(long odds) {
         this.totalRolls++;
         if (odds > this.bestRollOdds) {
@@ -161,7 +161,7 @@ public class PlayerData {
         return bestRollOdds;
     }
 
-    /** Base luck times effective luck multi (base + every equipped talisman) — the actual value rolls are weighted by. */
+
     public double getTotalLuck() {
         return getBaseLuck() * getEffectiveLuckMulti();
     }

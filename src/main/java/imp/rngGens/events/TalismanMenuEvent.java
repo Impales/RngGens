@@ -24,10 +24,6 @@ public class TalismanMenuEvent implements Listener {
     public void onClick(InventoryClickEvent event) {
         if (!(event.getInventory().getHolder(false) instanceof TalismanMenuHolder)) return;
 
-        // Double-click "collect to cursor" sweeps matching items from both the
-        // top and bottom inventories at once — block it outright, since it can
-        // scoop up filler panes regardless of which inventory the click itself
-        // registers against.
         if (event.getAction() == InventoryAction.COLLECT_TO_CURSOR) {
             event.setCancelled(true);
             return;
@@ -39,9 +35,6 @@ public class TalismanMenuEvent implements Listener {
             return;
         }
 
-        // Whatever just happened (place, swap, shift-click, hotbar-swap), recheck
-        // the talisman slots next tick and eject anything that isn't actually a
-        // tagged talisman — covers every click type without special-casing each one.
         if (event.getWhoClicked() instanceof Player player) {
             Inventory inventory = event.getInventory();
             Bukkit.getScheduler().runTask(RngGens.INSTANCE, () -> enforceTalismansOnly(player, inventory));

@@ -18,7 +18,7 @@ public class AutoRollMoveListener implements Listener {
         if (event.getFrom().getBlockX() == event.getTo().getBlockX()
                 && event.getFrom().getBlockY() == event.getTo().getBlockY()
                 && event.getFrom().getBlockZ() == event.getTo().getBlockZ()) {
-            return; // just looked around, didn't actually move
+            return;
         }
 
         autoRollManager.recordMovement(event.getPlayer());

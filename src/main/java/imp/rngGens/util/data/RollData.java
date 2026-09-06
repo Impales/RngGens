@@ -47,10 +47,10 @@ public class RollData {
 
             ItemStack itemStack;
             if (section.isItemStack("item")) {
-                // New format — full ItemStack with NBT (enchants, lore, custom model data, etc.)
+
                 itemStack = section.getItemStack("item");
             } else {
-                // Legacy format (from before /rolladd preserved NBT) — material/amount/display only
+
                 Material material = Material.matchMaterial(section.getString("material", "STONE"));
                 if (material == null) {
                     RngGens.INSTANCE.getLogger().warning("Unknown material for roll item '" + key + "', skipping.");
@@ -83,10 +83,7 @@ public class RollData {
         return ITEMS.stream().anyMatch(item -> item.getId().equalsIgnoreCase(id));
     }
 
-    /**
-     * Adds a new item to the pool and persists it to Items.yml immediately,
-     * so it survives a server restart without needing a manual /save or reload.
-     */
+
     public static void addItem(RollItem item) {
         ITEMS.add(item);
 
@@ -118,27 +115,6 @@ public class RollData {
         return true;
     }
 
-    /**
-     * Picks a weighted-random item, biased by the player's luck value.
-     * <p>
-     * Each item's configured "weight" is treated as its base likelihood
-     * (higher weight = more common). Luck is applied as an exponent on every
-     * weight: {@code adjusted = weight ^ (1 / luck)}.
-     * <p>
-     * luck == 1 → weights are used as-is (no bias).<br>
-     * luck &gt; 1 → compresses the gap between common and rare weights,
-     * boosting rare/low-weight items disproportionately.<br>
-     * luck &lt; 1 → stretches the gap further, favoring common items even more.
-     */
-    /**
-     * Rolls independently against every item's own "1 in odds" chance and
-     * returns the rarest one that hit. If nothing hits, falls back to the
-     * most common item so a roll never comes back empty-handed.
-     * <p>
-     * Luck divides the effective odds (floored at 1), so luck &gt; 1 makes
-     * every check easier — a luck of 2 turns a "1 in 1,000,000" item into
-     * effectively "1 in 500,000" for that roll.
-     */
     public static RollItem rollItem(double luck) {
         if (ITEMS.isEmpty()) {
             throw new IllegalStateException("No roll items loaded — check Items.yml");

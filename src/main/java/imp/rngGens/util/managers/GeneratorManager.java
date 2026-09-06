@@ -2,6 +2,7 @@ package imp.rngGens.util.managers;
 
 import imp.rngGens.RngGens;
 import imp.rngGens.util.data.GenData;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -35,12 +36,7 @@ public class GeneratorManager {
         return loc.getWorld().getName() + "," + loc.getBlockX() + "," + loc.getBlockY() + "," + loc.getBlockZ();
     }
 
-    /**
-     * Starts generating at a freshly-placed block, using the item tagged onto
-     * the placed item itself. Only one unit of blockItem is ever tracked/
-     * stored, regardless of how large the stack in hand was — otherwise
-     * placing one block out of a stack of several duplicates the rest on break.
-     */
+
     public static void startGenerator(Block block, Player owner, ItemStack blockItem) {
         ItemStack dropItem = GenData.getTaggedDropItem(blockItem);
         if (dropItem == null) return;
@@ -60,23 +56,19 @@ public class GeneratorManager {
         return (int) ACTIVE_OWNERS.values().stream().filter(owner::equals).count();
     }
 
-    /** The exact item this specific placed block generates, or null if it isn't tracked. */
+
     public static ItemStack getDropItem(Location location) {
         ItemStack item = ACTIVE_DROP_ITEMS.get(keyOf(location));
         return item == null ? null : item.clone();
     }
 
-    /**
-     * The exact item that was placed to create this generator — same custom
-     * name, lore, and tag it had originally, always amount 1. Give this back
-     * when broken.
-     */
+
     public static ItemStack getBlockItem(Location location) {
         ItemStack item = ACTIVE_BLOCK_ITEMS.get(keyOf(location));
         return item == null ? null : item.clone().asOne();
     }
 
-    /** Stops generating (block broken) and removes it from disk. No-op if it wasn't a generator. */
+
     public static void stopGenerator(Location location) {
         String key = keyOf(location);
         BukkitTask task = ACTIVE_TASKS.remove(key);
@@ -89,7 +81,7 @@ public class GeneratorManager {
         removeEntry(location);
     }
 
-    /** Called once on plugin enable — restores every previously-placed generator. */
+
     public static void restoreAll() {
         YamlConfiguration yml = loadPlacedFile();
         ConfigurationSection root = yml.getConfigurationSection("Placed");
@@ -130,14 +122,14 @@ public class GeneratorManager {
 
             Location location = new Location(world, x, y, z);
             if (location.getBlock().getType() == Material.AIR) {
-                root.set(key, null); // block was removed while offline
+                root.set(key, null);
                 continue;
             }
 
             ItemStack blockItem = entry.getItemStack("blockItem");
             ItemStack dropItem = GenData.getTaggedDropItem(blockItem);
             if (dropItem == null) {
-                root.set(key, null); // tag data is gone/corrupt, can't regenerate
+                root.set(key, null);
                 continue;
             }
 
@@ -162,7 +154,7 @@ public class GeneratorManager {
         String key = keyOf(location);
         ACTIVE_TASKS.put(key, task);
         ACTIVE_OWNERS.put(key, ownerId);
-        ACTIVE_DROP_ITEMS.put(key, dropItem.clone());
+        ACTIVE_DROP_ITEMS.put(key, dropItem);
         ACTIVE_BLOCK_ITEMS.put(key, blockItem.clone());
     }
 

@@ -26,29 +26,22 @@ import java.util.Random;
 
 public class RollHandler {
 
-    // Ticks to wait before each successive "spin" step. Starts fast (1 tick =
-    // 0.05s) and slows down toward the end, like a slot machine settling.
-    // Tune this array to change how long/dramatic the roll feels.
+
     private static final int[] SPIN_DELAYS = {1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 8, 10, 12};
 
-    // Cutscene phase 1: the title spins through random item names.
+
     private static final int[] CUTSCENE_TITLE_DELAYS = {2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8, 9, 10};
-    // Cutscene phase 2: the subtitle spins through random odds, after the pause below.
+
     private static final int[] CUTSCENE_SUBTITLE_DELAYS = {2, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8, 9};
-    // Gap between the title locking in and the subtitle starting to roll.
+
     private static final long CUTSCENE_PHASE_PAUSE_TICKS = 20L; // 1 second
-    // How long the final title+subtitle stays on screen before the item is given.
-    private static final long CUTSCENE_FINAL_HOLD_TICKS = 72L; // matches the Title.Times below (fade-in 2 + stay 60 + fade-out 10)
+
+    private static final long CUTSCENE_FINAL_HOLD_TICKS = 72L;
 
     private static final Random RANDOM = new Random();
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    /**
-     * Starts the roll animation for a player and, once it finishes, gives
-     * them the pre-determined result. The result is decided up front (by
-     * RollData.rollItem) so the animation is purely cosmetic — it can't
-     * change the outcome, only build suspense toward it.
-     */
+
     public static void performRoll(Player player, RollItem result) {
         List<RollItem> pool = RollData.getItems();
         if (pool.isEmpty()) {
@@ -77,7 +70,7 @@ public class RollHandler {
                 SPIN_DELAYS[step]);
     }
 
-    /** Decides whether this roll qualifies for the cutscene, and routes accordingly. */
+
     private static void reveal(Player player, List<RollItem> pool, RollItem result) {
         long threshold = PlayerData.getPlayerData(player).getCutsceneOddsThreshold();
 
@@ -88,7 +81,7 @@ public class RollHandler {
         }
     }
 
-    // ----- Normal (non-cutscene) reveal -----
+
 
     private static void finishReveal(Player player, RollItem result) {
         Component message = MM.deserialize(
@@ -101,9 +94,7 @@ public class RollHandler {
 
         ItemStack stack = result.buildItemStack();
 
-        // stack.lore() returns null when the item has no lore at all — append
-        // rather than insert at a fixed index so this works regardless of
-        // whether the item already had lore lines or not.
+
         List<Component> lore = stack.lore();
         lore = (lore == null) ? new ArrayList<>() : new ArrayList<>(lore);
         lore.add(MM.deserialize(""));
@@ -119,14 +110,13 @@ public class RollHandler {
         }
     }
 
-    // ----- Cutscene -----
+
 
     private static void startCutscene(Player player, List<RollItem> pool, RollItem result) {
         int totalTicks = sumTicks(CUTSCENE_TITLE_DELAYS) + (int) CUTSCENE_PHASE_PAUSE_TICKS
                 + sumTicks(CUTSCENE_SUBTITLE_DELAYS) + (int) CUTSCENE_FINAL_HOLD_TICKS + 10;
         player.playSound(player.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 1f, 0.3f);
-        // Blindness I and Slowness X for dramatic effect, lasting the whole cutscene.
-        // No particles/icon — keeps the screen clean during a full-screen moment.
+
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, totalTicks, 0, false, false, false));
         player.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, totalTicks, 9, false, false, false));
 
@@ -146,7 +136,7 @@ public class RollHandler {
         Title.Times times = Title.Times.times(Duration.ZERO, Duration.ofMillis(stayMillis), Duration.ZERO);
         player.showTitle(Title.title(title, Component.empty(), times));
 
-        // Cutscene sounds always play, regardless of /togglerollsounds.
+
         player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 0.3f + (step * 0.03f));
 
         Bukkit.getScheduler().runTaskLater(RngGens.INSTANCE,
@@ -157,7 +147,7 @@ public class RollHandler {
     private static void lockTitle(Player player, List<RollItem> pool, RollItem result) {
         Component title = MM.deserialize(rarityColor(result.getRarity()) + "<bold>" + result.getDisplayName());
 
-        // Hold the locked-in title through the pause, until the subtitle starts rolling.
+
         Title.Times times = Title.Times.times(Duration.ofMillis(50), Duration.ofMillis(CUTSCENE_PHASE_PAUSE_TICKS * 50L), Duration.ZERO);
         player.showTitle(Title.title(title, Component.empty(), times));
 
@@ -231,7 +221,6 @@ public class RollHandler {
         meta.setPower(1);
         firework.setFireworkMeta(meta);
 
-        // Detonate almost immediately instead of waiting for it to fly up
         Bukkit.getScheduler().runTaskLater(RngGens.INSTANCE, firework::detonate, 5L);
     }
 }

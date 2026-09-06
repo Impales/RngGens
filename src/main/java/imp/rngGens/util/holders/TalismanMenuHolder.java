@@ -6,7 +6,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class TalismanMenuHolder implements InventoryHolder {
 
-    // The 5 usable slots in the 9-slot menu — the rest are filler.
+
     public static final int[] TALISMAN_SLOTS = {3, 5}; //
 
     private Inventory inventory;

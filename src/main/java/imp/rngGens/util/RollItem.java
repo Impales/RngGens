@@ -8,9 +8,9 @@ public class RollItem {
     private static final String[] ODDS_SUFFIXES = {"", "K", "M", "B", "T", "Qa"};
 
     private final String id;
-    private final ItemStack itemStack; // full item — enchants, lore, custom model data, etc. all preserved
-    private final long odds;           // 1-in-odds chance, e.g. 1,000,000 = "1/1,000,000"
-    private final String rarity;       // COMMON / RARE / EPIC / LEGENDARY
+    private final ItemStack itemStack;
+    private final long odds;
+    private final String rarity;
 
     public RollItem(String id, ItemStack itemStack, long odds, String rarity) {
         this.id = id;
@@ -38,7 +38,7 @@ public class RollItem {
         return prettify(itemStack.getType().name());
     }
 
-    /** Shortened odds, e.g. 1,000,000 -> "1/1M", 2,500 -> "1/2.5K", 1,000,000,000,000,000 -> "1/1Qa". */
+
     public String getFormattedOdds() {
         return "1/" + formatOdds(odds);
     }
@@ -60,7 +60,7 @@ public class RollItem {
         return formatted + ODDS_SUFFIXES[magnitude];
     }
 
-    /** Parses a plain number ("1000000") or shorthand ("500K", "2.5M", "1Qa") into a raw odds value. */
+
     public static long parseOdds(String input) {
         String trimmed = input.trim();
         if (trimmed.isEmpty()) {
@@ -70,7 +70,7 @@ public class RollItem {
         try {
             return Long.parseLong(trimmed);
         } catch (NumberFormatException ignored) {
-            // not a plain integer — try a suffixed shorthand below
+
         }
 
         for (int i = ODDS_SUFFIXES.length - 1; i >= 1; i--) {

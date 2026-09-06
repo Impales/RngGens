@@ -82,11 +82,7 @@ public class CooldownManager {
         cooldowns.clear();
     }
 
-    /**
-     * Scans the player's permissions for "<prefix><N>" (e.g. "imp.rollcooldown.10")
-     * and returns the smallest matching N — the most generous cooldown they qualify
-     * for. Falls back to defaultSeconds if they have none of the permissions.
-     */
+
     public int getConfiguredSeconds(Player player, String permissionPrefix, int defaultSeconds) {
         for (int seconds = 4; seconds <= 60; seconds++) {
             if (player.hasPermission(permissionPrefix + seconds)) {

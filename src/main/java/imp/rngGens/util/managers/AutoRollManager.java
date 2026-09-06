@@ -27,18 +27,12 @@ public class AutoRollManager {
         this.cooldownManager = cooldownManager;
     }
 
-    /**
-     * Returns whether the player currently has AutoRoll enabled.
-     */
+
     public boolean isAutoRolling(Player player) {
         return autoRolls.containsKey(player.getUniqueId());
     }
 
-    /**
-     * Called from the movement listener. Only actually tracks anything for
-     * players who are currently autorolling, to avoid needless map writes
-     * for everyone else on every move event.
-     */
+
     public void recordMovement(Player player) {
         UUID uuid = player.getUniqueId();
         if (autoRolls.containsKey(uuid)) {
@@ -46,19 +40,16 @@ public class AutoRollManager {
         }
     }
 
-    /**
-     * Starts AutoRoll for the player.
-     */
+
     public void start(Player player) {
 
         UUID uuid = player.getUniqueId();
 
-        // Don't start another AutoRoll if one is already running
         if (autoRolls.containsKey(uuid)) {
             return;
         }
 
-        // Make sure there are items to roll
+
         if (RollData.getItems().isEmpty()) {
             player.sendRichMessage(
                     "<red>There's nothing to roll yet — ask an admin to add items!"
@@ -66,7 +57,7 @@ public class AutoRollManager {
             return;
         }
 
-        // Make sure they have inventory space
+
         if (!hasEmptySlot(player)) {
             player.sendRichMessage(
                     "<red>Your inventory is full — make room before autorolling!"
@@ -78,19 +69,16 @@ public class AutoRollManager {
 
         lastMoveTime.put(uuid, System.currentTimeMillis());
 
-        // Skip the immediate roll if they're still on cooldown from a manual /roll —
-        // the scheduled loop below will pick up from there.
+
         if (!cooldownManager.isOnCooldown(player, "roll")) {
             performRoll(player);
         }
 
-        // Schedule the next roll
+
         scheduleNextRoll(player);
     }
 
-    /**
-     * Stops AutoRoll for the player.
-     */
+
     public void stop(Player player) {
 
         UUID uuid = player.getUniqueId();
@@ -105,10 +93,6 @@ public class AutoRollManager {
         player.sendRichMessage("<red>AutoRoll <bold>disabled</bold>!");
     }
 
-    /**
-     * Stops AutoRoll without sending a message.
-     * Useful when a player leaves.
-     */
     public void stopSilently(Player player) {
 
         UUID uuid = player.getUniqueId();
@@ -121,10 +105,6 @@ public class AutoRollManager {
         }
     }
 
-    /**
-     * Stops every active AutoRoll.
-     * Used when the plugin shuts down.
-     */
     public void stopAll() {
 
         for (BukkitTask task : autoRolls.values()) {
@@ -145,19 +125,19 @@ public class AutoRollManager {
                 plugin,
                 () -> {
 
-                    // Player may have left
+
                     if (!player.isOnline()) {
                         autoRolls.remove(uuid);
                         lastMoveTime.remove(uuid);
                         return;
                     }
 
-                    // Make sure AutoRoll wasn't disabled
+
                     if (!autoRolls.containsKey(uuid)) {
                         return;
                     }
 
-                    // Stop if they've been AFK too long
+
                     long timeoutMillis = plugin.getConfig().getInt("AutoRollInactivityTimeoutSeconds", 300) * 1000L;
                     Long lastMoved = lastMoveTime.get(uuid);
                     if (lastMoved != null && System.currentTimeMillis() - lastMoved >= timeoutMillis) {
@@ -172,7 +152,7 @@ public class AutoRollManager {
                         return;
                     }
 
-                    // Check inventory space
+
                     if (!hasEmptySlot(player)) {
 
                         autoRolls.remove(uuid);
@@ -185,10 +165,10 @@ public class AutoRollManager {
                         return;
                     }
 
-                    // Perform roll
+
                     performRoll(player);
 
-                    // Schedule the next roll
+
                     scheduleNextRoll(player);
                 },
                 cooldown * 20L
@@ -209,7 +189,6 @@ public class AutoRollManager {
 
         RollHandler.performRoll(player, result);
 
-        // Occupy the same cooldown /roll uses, so a manual roll can't sneak in between ticks
         int cooldown = cooldownManager.getConfiguredSeconds(player, "imp.rollcooldown.", plugin.getConfig().getInt("roll.default-cooldown", 5));
         cooldownManager.setCooldown(player, "roll", cooldown);
     }

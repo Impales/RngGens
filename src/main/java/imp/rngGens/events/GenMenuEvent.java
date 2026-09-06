@@ -40,10 +40,10 @@ public class GenMenuEvent implements Listener {
         if (!(event.getPlayer() instanceof Player player)) return;
 
         ItemStack result = event.getInventory().getItem(GenItemMenuHolder.TARGET_SLOT);
-        if (result == null || result.getType().isAir()) return; // nothing chosen — leave the held block untagged
+        if (result == null || result.getType().isAir()) return;
 
         ItemStack hand = player.getInventory().getItemInMainHand();
-        if (hand.getType() != holder.getBlockMaterial()) return; // they swapped hands while the GUI was open
+        if (hand.getType() != holder.getBlockMaterial()) return;
 
         GenData.tagDropItem(hand, result);
         GenData.applyDropLore(hand, result);

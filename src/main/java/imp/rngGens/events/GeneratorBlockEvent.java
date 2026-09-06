@@ -24,7 +24,7 @@ public class GeneratorBlockEvent implements Listener {
     @EventHandler
     public void onPlace(BlockPlaceEvent event) {
         ItemStack placedItem = event.getItemInHand();
-        if (GenData.getTaggedDropItem(placedItem) == null) return; // not a configured generator — just a normal block
+        if (GenData.getTaggedDropItem(placedItem) == null) return;
 
         Player player = event.getPlayer();
         int limit = GenData.getGenLimit(player);
@@ -49,9 +49,9 @@ public class GeneratorBlockEvent implements Listener {
 
         Location location = block.getLocation();
         UUID owner = GeneratorManager.getOwner(location);
-        if (owner == null) return; // not a tracked generator — let vanilla mining happen
+        if (owner == null) return;
 
-        event.setCancelled(true); // always stop the normal dig process for generator blocks
+        event.setCancelled(true);
 
         Player player = event.getPlayer();
         if (!player.getUniqueId().equals(owner)) {
@@ -61,7 +61,7 @@ public class GeneratorBlockEvent implements Listener {
 
         ItemStack blockItem = GeneratorManager.getBlockItem(location);
         if (blockItem == null) {
-            blockItem = new ItemStack(block.getType(), 1); // shouldn't normally happen — safety net
+            blockItem = new ItemStack(block.getType(), 1);
         }
 
         Map<Integer, ItemStack> leftover = player.getInventory().addItem(blockItem);
@@ -80,7 +80,7 @@ public class GeneratorBlockEvent implements Listener {
     @EventHandler
     public void onBreak(BlockBreakEvent event) {
         UUID owner = GeneratorManager.getOwner(event.getBlock().getLocation());
-        if (owner == null) return; // not a tracked generator — let it break normally
+        if (owner == null) return;
 
         Player breaker = event.getPlayer();
         if (!breaker.getUniqueId().equals(owner)) {
